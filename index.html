@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>LibTrack</title>
+    <style>
+        body { 
+            background: #f4f7f9;
+            text-align: center;
+            font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        .header {
+            background: #0b4f82;
+            color: white;
+            padding: 15px;
+        }
+        .header img {
+            width: 100px;
+            border-radius: 50%;
+            background: white;
+        }
+        .card { background: white;
+            width: 320px;
+            margin: 20px auto;
+            padding: 20px;
+            border-radius: 50%;
+        }
+        select, input, button {
+            width: 95%;
+            padding: 8px;
+            margin: 6px 0;
+        }
+        button {
+            background: #32d11a;
+            color: white;
+            font-weight: bold;
+            cursor:pointer;
+        }
+        .available {
+            color: green;
+            font-weight: bold;
+        }
+        .borrowed {
+            color: red;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <img src="C:\Users\Sambasiva rao\OneDrive\Desktop\web development\Screenshots\kits-akshar-logo.png" alt="Logo">
+        <h2>Book Tracker</h2>
+        <p>KITS Akshar Library </p>
+    </div>
+
+    <div class="card">
+        <select id="dept">
+            <option>CSE</option>
+            <option>DS</option>
+            <option>IT</option>
+            <option>AIML</option>
+            <option>ECE</option>
+        </select>
+        <select id="year">
+            <option value="1">1st Year</option>
+            <option value="2" selected>2nd Year</option>
+            <option value="3">3rd Year</option>
+            <option value="4">4th Year</option>
+        </select>
+        <select id="sem">
+            <option value="1">Semester 1</option>
+            <option value="2">Semester 2</option>
+        </select>
+        <input type="text" id="search" placeholder="Enter book name">
+        <button onclick="findBook()">Search</button>
+        <div id="result"></div>
+    </div>
+
+    <script>
+        let books = [
+            ["Python Programming", "CSE", "2", "1", "Available"],
+            ["Data Structures", "DS", "2", "1", "Borrowed"],
+            ["Web Technologies", "IT", "2", "2", "Available"],
+            ["Machine Learning", "AIML", "3", "1", "Available"],
+            ["Digital Electronics", "ECE", "2", "2", "Available"]
+        ];
+
+        function findBook() {
+            let d = document.getElementById("dept").value;
+            let y = document.getElementById("year").value;
+            let s = document.getElementById("sem").value;
+            let q = document.getElementById("search").value.toLowerCase();
+            let out = "";
+
+            for (let i = 0; i < books.length; i++) {
+                let name = books[i][0];
+                let bDept = books[i][1];
+                let bYear = books[i][2];
+                let bSem = books[i][3];
+                let status = books[i][4];
+
+                if (bDept == d && bYear == y && bSem == s && name.toLowerCase().includes(q)) {
+                    let cls = "borrowed";
+                    if (status == "Available") {
+                        cls = "available";
+                    }
+                    out = out + "<p><b>" + name + "</b><br><span class='" + cls + "'>" + status + "</span></p>";
+                }
+            }
+
+            if (out == "") {
+                document.getElementById("result").innerHTML = "<p>Sorry! Book not found.</p>";
+            } else {
+                document.getElementById("result").innerHTML = out;
+            }
+        }
+    </script>
+
+</body>
+</html>
